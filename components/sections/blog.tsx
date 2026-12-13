@@ -1,6 +1,6 @@
 'use client'
 
-import { IconArrowRight } from '@tabler/icons-react'
+import { IconArrowRight, IconArrowUpRight } from '@tabler/icons-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 
@@ -77,7 +77,9 @@ export function BlogSection({ posts }: { posts: BlogPostMeta[] }) {
               className={cn(
                 'group relative flex flex-col gap-3 rounded-xl',
                 'border border-border/60 bg-card p-5',
-                'transition-all duration-200 hover:border-border hover:bg-muted/20'
+                'transition-all duration-200 ease-out',
+                'hover:border-border hover:bg-muted/20 hover:shadow-xs',
+                'motion-safe:hover:-translate-y-0.5'
               )}
             >
               {/* Stretch link */}
@@ -90,15 +92,35 @@ export function BlogSection({ posts }: { posts: BlogPostMeta[] }) {
               </Link>
 
               {/* Date + read time */}
-              <div className="flex items-center gap-2 text-xs text-muted-foreground/50 tabular-nums">
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <span aria-hidden="true">·</span>
-                <span>{post.readingTime}</span>
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground/50 tabular-nums">
+                <div className="flex items-center gap-2">
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readingTime}</span>
+                </div>
+                <IconArrowUpRight
+                  aria-hidden="true"
+                  className={cn(
+                    'size-3.5 text-muted-foreground/50 transition-all duration-200',
+                    'group-hover:text-foreground',
+                    'motion-safe:group-hover:translate-x-0.5',
+                    'motion-safe:group-hover:-translate-y-0.5'
+                  )}
+                />
               </div>
 
               {/* Title */}
-              <h3 className="text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-foreground/70">
-                {post.title}
+              <h3 className="text-sm font-medium leading-snug text-foreground">
+                <span
+                  className={cn(
+                    'bg-[linear-gradient(currentColor,currentColor)]',
+                    'bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5',
+                    'transition-[background-size] duration-200',
+                    'group-hover:bg-[length:100%_1px]'
+                  )}
+                >
+                  {post.title}
+                </span>
               </h3>
 
               {/* Description */}

@@ -1,6 +1,13 @@
 'use client'
 
-import { IconBrandGithub, IconBrandNpm, IconDownload, IconExternalLink } from '@tabler/icons-react'
+import {
+  IconBrandGithub,
+  IconBrandNpm,
+  IconCode,
+  IconDownload,
+  IconExternalLink,
+} from '@tabler/icons-react'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 import type { Project } from '@/data/projects'
@@ -35,9 +42,36 @@ export function ProjectCard({ project }: { project: Project }) {
       className={cn(
         'group relative flex h-full flex-col gap-4 rounded-xl',
         'border border-border/60 bg-card p-5',
-        'transition-all duration-200 hover:border-border hover:bg-muted/20'
+        'transition-all duration-200 ease-out',
+        'hover:border-border hover:bg-muted/20 hover:shadow-xs',
+        'motion-safe:hover:-translate-y-0.5'
       )}
     >
+      {/* ── Preview ── */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          'relative aspect-[2.15/1] w-full overflow-hidden rounded-lg',
+          'border border-border/50 bg-muted/40'
+        )}
+      >
+        {project.image ? (
+          <Image
+            alt={`${project.name} preview`}
+            className={cn(
+              'object-cover transition-transform duration-300 ease-out',
+              'motion-safe:group-hover:scale-[1.03]'
+            )}
+            fill
+            sizes="(max-width: 640px) 100vw, 360px"
+            src={project.image}
+          />
+        ) : (
+          <div className="flex size-full items-center justify-center text-muted-foreground/40">
+            <IconCode aria-hidden="true" className="size-6" />
+          </div>
+        )}
+      </div>
       {/* ── Header ── */}
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5">
@@ -59,7 +93,13 @@ export function ProjectCard({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.name} — opens in new tab`}
-                className="after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                className={cn(
+                  'bg-[linear-gradient(currentColor,currentColor)]',
+                  'bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5',
+                  'transition-[background-size] duration-200',
+                  'group-hover:bg-[length:100%_1px]',
+                  "after:absolute after:inset-0 after:rounded-xl after:content-['']"
+                )}
               >
                 {project.name}
               </a>

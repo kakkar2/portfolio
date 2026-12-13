@@ -1,192 +1,129 @@
-'use client'
-
 import { IconArrowUpRight } from '@tabler/icons-react'
-import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 
-import { Badge } from '@/components/ui/badge'
+import { ContributionAvatar } from '@/components/hero/contribution-avatar'
+import { LocationChip } from '@/components/hero/location-chip'
+import { RichBio } from '@/components/hero/rich-bio'
+import { RingTooltip } from '@/components/hero/ring-tooltip'
+import { HeroStats } from '@/components/home/hero-stats'
+import { HeroStatus } from '@/components/home/hero-status'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { siteConfig } from '@/config/site'
-import { SOCIAL_LINKS } from '@/data/social-links'
+import { GITHUB_LOGIN, getGithubActivity } from '@/lib/github'
+import { getContributions } from '@/lib/github/contributions'
+import { cn } from '@/lib/utils'
 
 import RoleFlip from '../common/role-flip'
+import { HeroSocials } from '../home/hero-socials'
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05,
-    },
-  },
-}
+const REVEAL = 'motion-safe:animate-hero-in'
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-}
+const stagger = (index: number): CSSProperties => ({
+  animationDelay: `${index * 80}ms`,
+})
 
-const reducedItemVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { duration: 0.3 },
-  },
-}
+export async function Hero() {
+  const [activity, contributions] = await Promise.all([
+    getGithubActivity(GITHUB_LOGIN),
+    getContributions(siteConfig.githubLogin),
+  ])
 
-export function Hero() {
-  const prefersReducedMotion = useReducedMotion()
-  const resolvedItemVariants = prefersReducedMotion ? reducedItemVariants : itemVariants
+  const avatar = (
+    <ContributionAvatar
+      alt={siteConfig.avatar.alt}
+      days={contributions?.days ?? null}
+      objectPosition={siteConfig.avatar.objectPosition}
+      src={siteConfig.avatar.src}
+    />
+  )
 
   return (
-    <section aria-label="Introduction" className="pt-24 pb-8 md:pt-32 relative" id="hero">
-      {/* Dashed Top Right Fade Grid */}
-      <motion.div
-        className="absolute inset-0 z-0 pointer-events-none"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5, ease: 'easeOut', delay: 0.2 }}
-        style={{
-          backgroundImage: `
-      linear-gradient(to right, var(--border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--border) 1px, transparent 1px)
-    `,
-          backgroundSize: '20px 20px',
-          backgroundPosition: '0 0, 0 0',
-          maskImage: `
-      repeating-linear-gradient(
-        to right,
-        black 0px,
-        black 3px,
-        transparent 3px,
-        transparent 8px
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        black 0px,
-        black 3px,
-        transparent 3px,
-        transparent 8px
-      ),
-      radial-gradient(ellipse 80% 80% at 100% 0%, #000 50%, transparent 90%)
-    `,
-          WebkitMaskImage: `
-      repeating-linear-gradient(
-        to right,
-        black 0px,
-        black 3px,
-        transparent 3px,
-        transparent 8px
-      ),
-      repeating-linear-gradient(
-        to bottom,
-        black 0px,
-        black 3px,
-        transparent 3px,
-        transparent 8px
-      ),
-      radial-gradient(ellipse 80% 80% at 100% 0%, #000 50%, transparent 90%)
-    `,
-          maskComposite: 'intersect',
-          WebkitMaskComposite: 'source-in',
-        }}
+    <section aria-label="Introduction" className="relative pt-24 pb-8 md:pt-32" id="hero">
+      <div
+        aria-hidden="true"
+        className={cn(
+          'hero-grid pointer-events-none absolute inset-0 z-0',
+          'motion-safe:animate-hero-fade'
+        )}
       />
 
-      <motion.div
-        className="flex max-w-3xl flex-col items-start gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.div variants={resolvedItemVariants}>
-          <Badge variant="secondary" className="gap-2 rounded-full px-3 py-2.5 text-sm font-normal">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Open to opportunities
-          </Badge>
-        </motion.div>
-
-        <motion.div variants={resolvedItemVariants} className="space-y-3">
-          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {siteConfig.name}
-          </h1>
-          <RoleFlip />
-        </motion.div>
-
-        <motion.p
-          variants={resolvedItemVariants}
-          className="max-w-xl text-base leading-relaxed text-muted-foreground"
+      <div className="relative z-10 flex flex-col items-start text-left">
+        <div
+          className={cn(REVEAL, 'flex flex-col items-start gap-6 sm:flex-row sm:items-center')}
+          style={stagger(0)}
         >
-          {siteConfig.bio}
-        </motion.p>
+          {contributions ? <RingTooltip total={contributions.total}>{avatar}</RingTooltip> : avatar}
 
-        <motion.div variants={resolvedItemVariants} className="flex flex-wrap gap-3">
-          <Button asChild>
+          <div className="flex flex-col items-start gap-2.5">
+            <h1
+              className={cn(
+                'text-3xl font-semibold tracking-tight text-balance',
+                'text-foreground sm:text-5xl'
+              )}
+            >
+              {siteConfig.name}
+            </h1>
+
+            <div className="flex justify-start">
+              <RoleFlip />
+            </div>
+          </div>
+        </div>
+
+        <div className={cn(REVEAL, 'mt-5 flex flex-wrap items-center gap-3')} style={stagger(1)}>
+          <LocationChip
+            city={siteConfig.location.city}
+            country={siteConfig.location.country}
+            timeZone={siteConfig.location.timeZone}
+          />
+          {activity?.lastPush ? <HeroStatus lastPush={activity.lastPush} /> : null}
+        </div>
+
+        <div className={cn(REVEAL, 'mt-10')} style={stagger(2)}>
+          <RichBio paragraphs={siteConfig.bioParagraphs} />
+        </div>
+
+        {activity ? (
+          <div className={cn(REVEAL, 'mt-8')} style={stagger(2.5)}>
+            <HeroStats activity={activity} />
+          </div>
+        ) : null}
+
+        <div
+          className={cn(
+            REVEAL,
+            'mt-8 flex w-full flex-col items-start gap-4',
+            'sm:flex-row sm:items-center'
+          )}
+          style={stagger(4)}
+        >
+          <Button asChild className="group w-full sm:w-auto" variant="theme">
             <Link href="/resume">
               View Resume
-              <IconArrowUpRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              <IconArrowUpRight
+                aria-hidden="true"
+                className={cn(
+                  'ml-1.5 h-4 w-4 transition-all duration-200',
+                  'group-hover:rotate-45'
+                )}
+              />
             </Link>
           </Button>
-          <Button variant="outline" asChild>
-            <Link href="/work">Experience</Link>
-          </Button>
-        </motion.div>
 
-        <motion.nav
-          variants={resolvedItemVariants}
-          aria-label="Social links"
-          className="-ml-2 flex items-center gap-1"
-        >
-          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-            <Tooltip key={label}>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-10 w-10 text-muted-foreground transition-colors hover:text-foreground group"
-                  asChild
-                >
-                  <a
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener noreferrer' : undefined}
-                    aria-label={label}
-                  >
-                    <Icon
-                      className="size-4 sm:size-5 group-hover:text-primary transition-colors duration-200"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </Button>
-              </TooltipTrigger>
+          <Separator
+            className="hidden data-vertical:h-5 data-vertical:self-auto sm:block"
+            orientation="vertical"
+          />
 
-              <TooltipContent side="bottom" className="text-xs font-medium">
-                {label}
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </motion.nav>
+          <HeroSocials />
+        </div>
 
-        <motion.div
-          variants={resolvedItemVariants}
-          transition={{ delay: prefersReducedMotion ? 0.3 : 0.6 }}
-          className="mt-7 -mb-7 w-full"
-        >
+        <div className={cn(REVEAL, 'mt-12 -mb-7 w-full')} style={stagger(6)}>
           <Separator variant="rail" />
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

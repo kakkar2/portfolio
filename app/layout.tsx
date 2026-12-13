@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
-import { Space_Grotesk } from 'next/font/google'
+import { Caveat, Inter, Space_Grotesk } from 'next/font/google'
 
 import { GlobalSearch } from '@/components/common/global-search'
 import { Footer } from '@/components/layout/footer'
@@ -15,15 +15,26 @@ import { cn } from '@/lib/utils'
 
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-heading',
+})
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-caveat',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.name} - ${siteConfig.role}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: `${siteConfig.bio} ${siteConfig.featuredPackage.name} — ${siteConfig.featuredPackage.description}`,
@@ -37,12 +48,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: siteConfig.name,
+    title: `${siteConfig.name} - ${siteConfig.role}`,
     description: siteConfig.bio,
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.name,
+    title: `${siteConfig.name} - ${siteConfig.role}`,
     description: siteConfig.bio,
     creator: '@LalitKakkar7',
   },
@@ -84,7 +95,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body
         suppressHydrationWarning
         className={cn(
+          inter.variable,
           spaceGrotesk.variable,
+          caveat.variable,
           'min-h-screen bg-background font-sans text-foreground antialiased'
         )}
       >

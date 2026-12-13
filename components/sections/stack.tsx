@@ -1,112 +1,170 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { IconArrowUpRight } from '@tabler/icons-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useState } from 'react'
 
-import { stack } from '@/data/stack'
+import { type StackItem, stack } from '@/data/stack'
 import { cn } from '@/lib/utils'
 
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07 } },
-}
+function StackTile({ item }: { item: StackItem }) {
+  const tileClass = cn(
+    'group/item inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5',
+    'text-xs font-medium transition-all duration-200 ease-out',
+    'motion-safe:hover:-translate-y-0.5',
+    item.core
+      ? 'border-primary/30 bg-primary/5 text-foreground hover:border-primary/50 hover:bg-primary/10'
+      : 'border-border/70 bg-muted/40 text-foreground/85 hover:border-border hover:bg-muted/70 hover:text-foreground'
+  )
 
-const rowVariants = {
-  hidden: { opacity: 0, y: 12 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-  },
-}
+  const content = (
+    <>
+      {item.icon ? (
+        <span
+          className={cn(
+            'flex size-5 shrink-0 items-center justify-center',
+            'opacity-85 grayscale transition-all duration-200',
+            'group-hover/item:opacity-100 group-hover/item:grayscale-0'
+          )}
+        >
+          <Icon aria-hidden="true" className="size-4" icon={item.icon} />
+        </span>
+      ) : null}
+      <span className="truncate font-mono text-xs">{item.name}</span>
+      {item.href ? (
+        <IconArrowUpRight
+          aria-hidden="true"
+          className={cn(
+            'ml-auto size-3.5 shrink-0 text-muted-foreground/70',
+            'transition-transform duration-200 group-hover/item:text-foreground',
+            'motion-safe:group-hover/item:translate-x-0.5',
+            'motion-safe:group-hover/item:-translate-y-0.5'
+          )}
+        />
+      ) : null}
+    </>
+  )
 
-const reducedRowVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { duration: 0.3 } },
+  if (item.href) {
+    return (
+      <a className={tileClass} href={item.href} rel="noopener noreferrer" target="_blank">
+        {content}
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    )
+  }
+
+  return <div className={tileClass}>{content}</div>
 }
 
 export function StackSection() {
+  const [activeId, setActiveId] = useState<string>('all')
   const prefersReducedMotion = useReducedMotion()
-  const resolved = prefersReducedMotion ? reducedRowVariants : rowVariants
+
+  const visibleCategories = activeId === 'all' ? stack : stack.filter((c) => c.id === activeId)
+
+  const tabs = [
+    { id: 'all', label: 'All' },
+    ...stack.map((c) => ({ id: c.id, label: c.shortLabel })),
+  ]
 
   return (
     <section aria-labelledby="stack-heading" className="py-6" id="stack">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-80px' }}
-      >
-        {/* Heading row */}
-        <motion.h2
-          variants={resolved}
-          id="stack-heading"
-          className="mb-5 text-xl sm:text-2xl font-semibold tracking-tight"
-        >
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl" id="stack-heading">
           Stack
-        </motion.h2>
+        </h2>
 
-        {/* Category rows */}
         <div
-          role="list"
-          aria-label="Technology stack by category"
-          className="divide-y divide-border border-y border-border"
+          aria-label="Filter stack by category"
+          className="flex flex-wrap items-center gap-1 rounded-lg border border-border/60 bg-muted/40 p-1"
+          role="tablist"
         >
-          {stack.map((category, index) => (
-            <motion.div
-              key={category.id}
-              role="listitem"
-              variants={resolved}
-              className="flex flex-col gap-4 py-4 sm:flex-row sm:gap-0"
-            >
-              {/* Left — numbered label */}
-              <div className="flex w-44 shrink-0 items-start gap-2 sm:py-0.5">
-                <span
-                  className="mt-px font-mono text-xs tabular-nums text-muted-foreground/40"
-                  aria-hidden="true"
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="text-sm text-muted-foreground">{category.label}</span>
-              </div>
-
-              {/* Vertical divider — desktop only */}
-              <div className="hidden border-l border-border sm:block" aria-hidden="true" />
-
-              {/* Right — tech pills */}
-              <ul
-                aria-label={`${category.label} technologies`}
-                className="flex flex-wrap gap-2 sm:pl-8"
-                role="list"
+          {tabs.map((tab) => {
+            const isActive = tab.id === activeId
+            return (
+              <button
+                aria-selected={isActive}
+                className={cn(
+                  'relative cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium',
+                  'transition-colors outline-none',
+                  'focus-visible:ring-2 focus-visible:ring-ring',
+                  isActive ? 'text-foreground' : 'text-foreground/75 hover:text-foreground'
+                )}
+                key={tab.id}
+                onClick={() => setActiveId(tab.id)}
+                role="tab"
+                type="button"
               >
-                {category.items.map(({ name, icon }) => (
-                  <li key={name}>
-                    <span
-                      className={cn(
-                        'group inline-flex items-center gap-2 rounded-full',
-                        'border border-border bg-muted/50',
-                        'px-3 py-1',
-                        'font-mono text-xs text-muted-foreground',
-                        'grayscale transition-all duration-200',
-                        'hover:grayscale-0 hover:border-border/80',
-                        'hover:bg-muted hover:text-foreground',
-                        'cursor-pointer'
-                      )}
-                    >
-                      {icon && (
-                        <span className="flex size-4 shrink-0 items-center justify-center">
-                          <Icon icon={icon} className="size-3.5" aria-hidden="true" />
-                        </span>
-                      )}
-                      <span className="leading-none">{name}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+                {isActive ? (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-background shadow-xs"
+                    layoutId="stack-active-tab"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                  />
+                ) : null}
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            )
+          })}
         </div>
-      </motion.div>
+      </div>
+
+      <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="divide-y divide-border/60"
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+            key={activeId}
+            transition={{ duration: prefersReducedMotion ? 0.1 : 0.18 }}
+          >
+            {visibleCategories.map((category) => {
+              const categoryNumber = String(
+                stack.findIndex((c) => c.id === category.id) + 1
+              ).padStart(2, '0')
+              return (
+                <div className="p-4 sm:p-5" key={category.id}>
+                  <div className="mb-3 flex items-baseline justify-between gap-2">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-xs text-muted-foreground tabular-nums"
+                      >
+                        {categoryNumber}
+                      </span>
+                      <h3 className="text-sm font-semibold text-foreground">{category.label}</h3>
+                      <span className="text-xs text-foreground/75">{category.summary}</span>
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {category.items.length}
+                    </span>
+                  </div>
+
+                  <ul
+                    aria-label={`${category.label} technologies`}
+                    className="flex flex-wrap gap-2"
+                    role="list"
+                  >
+                    {category.items.map((item) => (
+                      <li key={item.name}>
+                        <StackTile item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )
+            })}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   )
 }

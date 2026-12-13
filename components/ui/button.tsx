@@ -10,6 +10,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        theme: cn(
+          'border-0 bg-linear-to-b',
+          'from-[color-mix(in_oklab,var(--primary),white_14%)] to-primary',
+          'text-primary-foreground ring-1 ring-primary/80',
+          'shadow-[inset_0_1px_0_0_rgba(255,255,255,0.28),inset_0_-1px_0_0_rgba(0,0,0,0.18),0_1px_2px_0_rgba(0,0,0,0.2),0_4px_12px_-2px_color-mix(in_oklab,var(--primary)_32%,transparent)]',
+          'dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),inset_0_-1px_0_0_rgba(0,0,0,0.22),0_1px_2px_0_rgba(0,0,0,0.45),0_4px_14px_-2px_color-mix(in_oklab,var(--primary)_28%,transparent)]',
+          'hover:brightness-105 hover:ring-primary'
+        ),
         outline:
           'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary:

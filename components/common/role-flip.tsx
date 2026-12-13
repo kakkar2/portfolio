@@ -29,29 +29,26 @@ export default function RoleFlip() {
       }}
       className="relative overflow-hidden"
     >
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false} mode="popLayout">
         <motion.p
           key={ROLES[index]}
           initial={{
-            rotateX: -90,
+            y: 12,
+            rotateX: -45,
             opacity: 0,
-            scale: 0.96,
           }}
-
           animate={{
+            y: 0,
             rotateX: 0,
             opacity: 1,
-            scale: 1,
           }}
-
           exit={{
-            rotateX: 90,
+            y: -12,
+            rotateX: 45,
             opacity: 0,
-            scale: 0.96,
           }}
-
           transition={{
-            duration: 0.8,
+            duration: 0.65,
             ease: [0.16, 1, 0.3, 1],
           }}
           style={{

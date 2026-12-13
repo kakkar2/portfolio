@@ -33,7 +33,14 @@ async function reserveSeat(seatId: string) {
 }
 ```
 
-An AI will hand you this without blinking. It reads fine. It probably passes review if you're skimming. But it's a textbook check-then-act race condition, and the second two requests land close together you've double-booked a seat. Catching that has nothing to do with how you phrased the prompt. It's just knowing what a race condition looks like when you see one.
+<Callout type="warning" title="Check-then-act race">
+  An AI will hand you this without blinking. It reads fine and probably passes review if you're
+  skimming. But it's a textbook check-then-act race condition, and the moment two requests land
+  close together you've double-booked a seat.
+</Callout>
+
+Catching that has nothing to do with how you phrased the prompt. It's just
+knowing what a race condition looks like when you see one.
 
 System-level thinking matters more too, mostly because AI only knows what you tell it and nothing else. It has no idea the caching layer you bolted on last month means this new write path needs to invalidate a key somewhere. It doesn't know three other services are quietly depending on how this endpoint behaves today. Keeping the shape of the whole system in your head, and knowing which parts of a change are going to ripple outward, is still very much on you. That's basically the whole difference between "the AI wrote a feature" and "the AI wrote a feature that didn't break two other ones on the way out."
 

@@ -34,13 +34,14 @@
 10. Use dynamic imports for large or interactive client-only UI chunks.
 11. Add new reusable components under `components/ui/`, and place page-specific sections under `components/sections/`.
 12. Use `getBlogPosts()` / `getBlogPost()` from `lib/mdx.ts` for blog content.
-13. For animations, use `framer-motion` with `useReducedMotion()`.
+13. For animations, default to CSS (`motion-safe:animate-*` utilities and `@theme` keyframes in `app/globals.css`) so content is visible without JavaScript and first paint is never blocked. Use `framer-motion` only for `AnimatePresence` and scroll-driven reveals, and always pair it with `useReducedMotion()` and a reduced-motion fallback.
 14. Add `aria-label`, `role`, and keyboard-friendly interactions for all new controls.
 15. Use `next/link` for internal navigation and `rel="noopener noreferrer"` for external links.
 16. Avoid adding stateful logic to server components.
 17. Use `suppressHydrationWarning` only where needed on root HTML/body.
 18. Avoid modifying `next.config.ts` unless required.
 19. Use `@vercel/og` for any new OG image generation when appropriate.
+20. Follow `design.md` for all UI work: use its semantic tokens, component rules and Do's and Don'ts, and never hardcode hex colors. Treat anything under "Planned Changes" in `design.md` as not yet implemented. If a task needs a token or pattern that `design.md` does not cover, update `design.md` in the same change.
 
 ## Implementation Guidance
 
@@ -54,6 +55,7 @@
 - Do not use non-typed `any` or unsafe DOM access in server code.
 - Keep route page `main` containers consistent with existing `container mx-auto max-w-3xl px-...` wrappers.
 - This site does not include a component registry or component showcase — do not reintroduce `app/components/`, `registry/`, or related demo/preview infrastructure unless explicitly asked.
+- Hero marginalia (selection frame, Caveat annotation, sticky note) is decorative: mark it `aria-hidden`, and keep the real `h1` and text content accessible.
 
 ## Response Style for Claude
 

@@ -28,8 +28,11 @@ It sets up the following in under a minute:
 
 ## Framework agnostic
 
-v1 was Next.js specific. v2 works with any JS/TS project — React, Vue, plain Node,
-whatever. It auto-detects whether you have a `src/` directory and whether the project
+<Callout type="note" title="Coming from v1?">
+  v1 was Next.js specific. v2 works with any JS/TS project.
+</Callout>
+
+It auto-detects whether you have a `src/` directory and whether the project
 uses TypeScript, then places files accordingly.
 
 ## Conventional commits
@@ -47,6 +50,11 @@ The biggest addition in v2. Every commit now follows the
 ```bash
 npm run release
 ```
+
+<Callout type="tip" title="Try a dry run first">
+  That one command bumps the version, creates a GitHub release and publishes to npm. Run `npx
+  release-it --dry-run` first to see what it would do.
+</Callout>
 
 ## What's next
 

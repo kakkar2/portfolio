@@ -9,7 +9,7 @@ Key architectural characteristics:
 - `app/` based Next.js App Router
 - Static content driven by `data/`, `content/`, and `config/site.ts`
 - Server and client component split using `use client`
-- Theme support via `next-themes` and custom theme presets
+- Theme support via `next-themes` (light/dark) and custom presets applied through `data-theme` (Zinc, Midnight). See `design.md`.
 - SEO-first metadata, sitemap, robots, RSS, and OG image generation
 
 ## High-level Architecture
@@ -57,6 +57,7 @@ flowchart LR
   - `components/providers/` - application-level client providers.
   - `components/mdx/` - MDX rendering primitives used by the blog (`MdxPre`, `HighlightedCode`, `mdxComponents`).
   - `components/common/` - shared utility components like `RoleFlip` and global search.
+  - `components/home/` - client islands used by the home page (`HeroSocials`).
 
 - `config/` - Global site configuration.
   - `config/site.ts` contains `siteConfig` and JSON-LD schema.
@@ -110,8 +111,8 @@ The repository uses a clear separation between layout, sections, UI primitives, 
 
 ### Page Sections
 
-- `Hero`, `ExperienceSection`, `ProjectsSection`, `StackSection`, `GithubActivitySection`, `BlogSection`, `ContactSection`
-- Each section is normally a client component when it uses motion or interactivity.
+- Sections are server components by default. A section becomes a client component only when it needs interactivity or Framer Motion.
+- `Hero` is a server component with CSS-only entrance animations (`motion-safe:animate-hero-in`). Its tooltip social links are a client island in `components/home/hero-socials.tsx`.
 
 ### UI Primitives
 
@@ -145,7 +146,8 @@ The repository uses a clear separation between layout, sections, UI primitives, 
   - `components/layout/scroll-to-top.tsx`
   - `components/providers/theme-provider.tsx`
   - `components/providers/theme-preset-provider.tsx`
-  - `components/ui/` primitives that wrap Radix UI
+  - `components/home/hero-socials.tsx`
+  - `components/sections/projects.tsx`, `blog.tsx`, `experience.tsx`, `stack.tsx`, `contact.tsx`, `github-activity.tsx`
   - `components/sections/hero.tsx`, `projects.tsx`, `blog.tsx`, `experience.tsx`, `stack.tsx`, `contact.tsx`
 - Server components are used for route pages and content-heavy pages where no client-side interactivity is required, such as `app/page.tsx` and `app/blog/page.tsx`.
 
@@ -192,6 +194,8 @@ The repository uses a clear separation between layout, sections, UI primitives, 
 
 ## Performance Optimizations Currently Implemented
 
+- CSS-first hero animation (`motion-safe:` utilities and `@theme` keyframes in `app/globals.css`), so hero content is visible before JavaScript hydrates.
+- `Hero` is a server component. Only the social-links tooltips hydrate on the client.
 - `useReducedMotion()` gating for Framer Motion animations.
 - `suppressHydrationWarning` in `<html>` and `<body>` to avoid mismatch warnings.
 - `next-themes` hydration-safe theme handling.

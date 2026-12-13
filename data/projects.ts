@@ -14,6 +14,7 @@ export type Project = {
   type: ProjectType
   npmPackage?: string // for fetching download stats later
   wip?: boolean
+  image?: string
 }
 
 export const projects: Project[] = [
@@ -30,6 +31,7 @@ export const projects: Project[] = [
     featured: true,
     type: 'open-source',
     npmPackage: 'create-dxkit',
+    image: '/previews/create-dxkit.webp',
   },
   {
     id: 'cfg-generator',
@@ -43,6 +45,7 @@ export const projects: Project[] = [
     },
     featured: true,
     type: 'personal',
+    image: '/previews/cfg-generator.webp',
   },
   {
     id: 'blog-platform',
@@ -55,5 +58,6 @@ export const projects: Project[] = [
     },
     featured: false,
     type: 'personal',
+    image: '/previews/blog-platform.webp',
   },
 ]
