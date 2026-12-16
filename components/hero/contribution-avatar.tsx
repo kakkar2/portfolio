@@ -1,6 +1,7 @@
 import Image from 'next/image'
 
 import { type ContributionDay, type Level, toLevel } from '@/lib/github/contributions'
+import { resolveStaticImage } from '@/lib/preview-images'
 
 const SIZE = 112
 const STROKE = 2.5
@@ -34,6 +35,7 @@ export function ContributionAvatar({
 }: ContributionAvatarProps) {
   const counts = days ? days.slice(-N).map((day) => day.count) : Array.from({ length: N }, () => 0)
   const max = Math.max(...counts, 0)
+  const resolvedSrc = resolveStaticImage(src)
 
   return (
     <div className="relative size-28 shrink-0">
@@ -41,10 +43,13 @@ export function ContributionAvatar({
         <Image
           alt={alt}
           className="object-cover"
+          fetchPriority="high"
           fill
+          loading="eager"
+          placeholder={typeof resolvedSrc === 'string' ? 'empty' : 'blur'}
           priority
           sizes="102px"
-          src={src}
+          src={resolvedSrc}
           style={{ objectPosition }}
         />
       </div>

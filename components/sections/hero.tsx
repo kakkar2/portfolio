@@ -11,6 +11,7 @@ import { HeroStatus } from '@/components/home/hero-status'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { siteConfig } from '@/config/site'
+import { getServerTimestamp } from '@/lib/day-phase'
 import { GITHUB_LOGIN, getGithubActivity } from '@/lib/github'
 import { getContributions } from '@/lib/github/contributions'
 import { cn } from '@/lib/utils'
@@ -21,10 +22,11 @@ import { HeroSocials } from '../home/hero-socials'
 const REVEAL = 'motion-safe:animate-hero-in'
 
 const stagger = (index: number): CSSProperties => ({
-  animationDelay: `${index * 80}ms`,
+  animationDelay: `${index * 45}ms`,
 })
 
 export async function Hero() {
+  const initialTimestamp = getServerTimestamp()
   const [activity, contributions] = await Promise.all([
     getGithubActivity(GITHUB_LOGIN),
     getContributions(siteConfig.githubLogin),
@@ -50,10 +52,7 @@ export async function Hero() {
       />
 
       <div className="relative z-10 flex flex-col items-start text-left">
-        <div
-          className={cn(REVEAL, 'flex flex-col items-start gap-6 sm:flex-row sm:items-center')}
-          style={stagger(0)}
-        >
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           {contributions ? <RingTooltip total={contributions.total}>{avatar}</RingTooltip> : avatar}
 
           <div className="flex flex-col items-start gap-2.5">
@@ -76,6 +75,7 @@ export async function Hero() {
           <LocationChip
             city={siteConfig.location.city}
             country={siteConfig.location.country}
+            initialTimestamp={initialTimestamp}
             timeZone={siteConfig.location.timeZone}
           />
           {activity?.lastPush ? <HeroStatus lastPush={activity.lastPush} /> : null}

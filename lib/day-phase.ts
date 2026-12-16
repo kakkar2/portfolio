@@ -7,3 +7,8 @@ export function getDayPhase(hour: number): DayPhase {
   if (hour >= 17 && hour < 19) return 'dusk'
   return 'night'
 }
+
+/** Return the current epoch timestamp in ms for SSR initial clock rendering. */
+export function getServerTimestamp(): number {
+  return Date.now()
+}

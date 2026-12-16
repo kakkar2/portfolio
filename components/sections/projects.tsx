@@ -12,15 +12,15 @@ import { cn } from '@/lib/utils'
 // ─── Variants
 const containerVariants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.06 } },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
   },
 }
 
@@ -44,7 +44,7 @@ export function ProjectsSection({ featured = true }: ProjectsSectionProps) {
         variants={containerVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, margin: '-80px' }}
+        viewport={{ once: true, amount: 0.1 }}
       >
         {/* Header row */}
         <motion.div variants={resolved} className="mb-5 flex items-center justify-between">
@@ -70,7 +70,7 @@ export function ProjectsSection({ featured = true }: ProjectsSectionProps) {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {items.map((project) => (
             <motion.div key={project.id} variants={resolved}>
-              <ProjectCard project={project} />
+              <ProjectCard priority={featured} project={project} />
             </motion.div>
           ))}
         </div>

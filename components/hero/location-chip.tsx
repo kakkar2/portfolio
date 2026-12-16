@@ -5,9 +5,10 @@ type LocationChipProps = {
   city: string
   country: string
   timeZone: string
+  initialTimestamp?: number
 }
 
-export function LocationChip({ city, country, timeZone }: LocationChipProps) {
+export function LocationChip({ city, country, timeZone, initialTimestamp }: LocationChipProps) {
   return (
     <div
       className={cn(
@@ -31,7 +32,7 @@ export function LocationChip({ city, country, timeZone }: LocationChipProps) {
       <span aria-hidden="true" className="text-muted-foreground">
         ·
       </span>
-      <LocalTime timeZone={timeZone} />
+      <LocalTime initialTimestamp={initialTimestamp} timeZone={timeZone} />
     </div>
   )
 }

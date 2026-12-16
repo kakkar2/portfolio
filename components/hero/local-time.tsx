@@ -1,7 +1,7 @@
 'use client'
 
 import { IconMoonStars, IconSun, IconSunrise, IconSunset2 } from '@tabler/icons-react'
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 import { type DayPhase, getDayPhase } from '@/lib/day-phase'
 
@@ -21,7 +21,6 @@ function subscribe(cb: () => void) {
 }
 
 const getSnapshot = () => Math.floor(Date.now() / 60_000)
-const getServerSnapshot = () => null
 
 const timeFormatters = new Map<string, Intl.DateTimeFormat>()
 const hourFormatters = new Map<string, Intl.DateTimeFormat>()
@@ -60,7 +59,16 @@ const PHASE_ICON: Record<DayPhase, typeof IconSun> = {
   night: IconMoonStars,
 }
 
-export function LocalTime({ timeZone }: { timeZone: string }) {
+export function LocalTime({
+  timeZone,
+  initialTimestamp,
+}: {
+  timeZone: string
+  initialTimestamp?: number
+}) {
+  const initialMinute =
+    initialTimestamp !== undefined ? Math.floor(initialTimestamp / 60_000) : null
+  const getServerSnapshot = useCallback(() => initialMinute, [initialMinute])
   const minuteTick = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 
   if (minuteTick === null) {

@@ -11,6 +11,7 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
 import type { Project } from '@/data/projects'
+import { resolveStaticImage } from '@/lib/preview-images'
 import { cn } from '@/lib/utils'
 
 const TYPE_STYLES: Record<Project['type'], string> = {
@@ -25,9 +26,16 @@ const TYPE_LABELS: Record<Project['type'], string> = {
   professional: 'Professional',
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  priority = false,
+}: {
+  project: Project
+  priority?: boolean
+}) {
   const [downloads, setDownloads] = useState<number | null>(null)
   const primaryHref = project.links.live ?? project.links.github ?? project.links.npm
+  const resolvedImage = project.image ? resolveStaticImage(project.image) : null
 
   useEffect(() => {
     if (!project.npmPackage) return
@@ -55,7 +63,7 @@ export function ProjectCard({ project }: { project: Project }) {
           'border border-border/50 bg-muted/40'
         )}
       >
-        {project.image ? (
+        {resolvedImage ? (
           <Image
             alt={`${project.name} preview`}
             className={cn(
@@ -63,8 +71,10 @@ export function ProjectCard({ project }: { project: Project }) {
               'motion-safe:group-hover:scale-[1.03]'
             )}
             fill
+            placeholder={typeof resolvedImage === 'string' ? 'empty' : 'blur'}
+            priority={priority}
             sizes="(max-width: 640px) 100vw, 360px"
-            src={project.image}
+            src={resolvedImage}
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground/40">

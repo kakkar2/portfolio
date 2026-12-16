@@ -2,10 +2,11 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect } from 'react'
 
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import type { LinkPreview } from '@/config/site'
+import { resolveStaticImage } from '@/lib/preview-images'
 import { cn } from '@/lib/utils'
 
 export const BIO_LINK_CLASS = cn(
@@ -22,9 +23,15 @@ type PreviewLinkProps = {
 
 export function PreviewLink({ href, preview, children }: PreviewLinkProps) {
   const isExternal = href.startsWith('http')
+  const resolvedSrc = resolveStaticImage(preview.image.src)
+
+  useEffect(() => {
+    const img = new window.Image()
+    img.src = `/_next/image?url=${encodeURIComponent(preview.image.src)}&w=640&q=75`
+  }, [preview.image.src])
 
   return (
-    <HoverCard closeDelay={80} openDelay={120}>
+    <HoverCard closeDelay={80} openDelay={75}>
       <HoverCardTrigger asChild>
         {isExternal ? (
           <a className={BIO_LINK_CLASS} href={href} rel="noopener noreferrer" target="_blank">
@@ -54,8 +61,9 @@ export function PreviewLink({ href, preview, children }: PreviewLinkProps) {
             alt={`Preview of ${preview.title}`}
             className="size-full object-cover"
             height={preview.image.height}
+            placeholder={typeof resolvedSrc === 'string' ? 'empty' : 'blur'}
             sizes="240px"
-            src={preview.image.src}
+            src={resolvedSrc}
             width={preview.image.width}
           />
         </div>
