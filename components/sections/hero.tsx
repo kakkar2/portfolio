@@ -6,7 +6,6 @@ import { ContributionAvatar } from '@/components/hero/contribution-avatar'
 import { LocationChip } from '@/components/hero/location-chip'
 import { RichBio } from '@/components/hero/rich-bio'
 import { RingTooltip } from '@/components/hero/ring-tooltip'
-import { HeroStats } from '@/components/home/hero-stats'
 import { HeroStatus } from '@/components/home/hero-status'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -71,7 +70,10 @@ export async function Hero() {
           </div>
         </div>
 
-        <div className={cn(REVEAL, 'mt-5 flex flex-wrap items-center gap-3')} style={stagger(1)}>
+        <div
+          className={cn(REVEAL, 'mt-5 flex w-full flex-wrap items-center justify-between gap-3')}
+          style={stagger(1)}
+        >
           <LocationChip
             city={siteConfig.location.city}
             country={siteConfig.location.country}
@@ -85,11 +87,11 @@ export async function Hero() {
           <RichBio paragraphs={siteConfig.bioParagraphs} />
         </div>
 
-        {activity ? (
+        {/* {activity ? (
           <div className={cn(REVEAL, 'mt-8')} style={stagger(2.5)}>
             <HeroStats activity={activity} />
           </div>
-        ) : null}
+        ) : null} */}
 
         <div
           className={cn(
