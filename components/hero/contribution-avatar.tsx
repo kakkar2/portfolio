@@ -2,6 +2,7 @@ import Image from 'next/image'
 
 import { type ContributionDay, type Level, toLevel } from '@/lib/github/contributions'
 import { resolveStaticImage } from '@/lib/preview-images'
+import { cn } from '@/lib/utils'
 
 const SIZE = 112
 const STROKE = 2.5
@@ -38,11 +39,15 @@ export function ContributionAvatar({
   const resolvedSrc = resolveStaticImage(src)
 
   return (
-    <div className="relative size-28 shrink-0">
+    <div className="group relative size-28 shrink-0">
       <div className="absolute inset-[5px] overflow-hidden rounded-full bg-muted">
         <Image
           alt={alt}
-          className="object-cover"
+          className={cn(
+            'object-cover',
+            'motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+            'motion-safe:group-hover:scale-[1.03]'
+          )}
           fetchPriority="high"
           fill
           loading="eager"
@@ -53,6 +58,7 @@ export function ContributionAvatar({
           style={{ objectPosition }}
         />
       </div>
+
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -rotate-90"

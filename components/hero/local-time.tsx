@@ -81,7 +81,7 @@ export function LocalTime({
   }
 
   const now = new Date(minuteTick * 60_000)
-  const formatted = getTimeFormatter(timeZone).format(now).replace(/\s/g, '').toLowerCase()
+  const formatted = getTimeFormatter(timeZone).format(now).replace(/\s+/g, ' ').trim().toLowerCase()
   const [hours, rest] = formatted.split(':')
   const hour = Number(getHourFormatter(timeZone).format(now))
   const phase = getDayPhase(Number.isNaN(hour) ? 12 : hour)

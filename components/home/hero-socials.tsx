@@ -13,7 +13,7 @@ export function HeroSocials() {
             <Button
               variant="ghost"
               size="icon"
-              className="group h-10 w-10 text-muted-foreground hover:text-foreground"
+              className="group h-10 w-10 text-muted-foreground hover:text-foreground motion-safe:transition-[transform,color,background-color] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-safe:hover:-translate-y-px motion-safe:active:translate-y-px motion-safe:active:scale-[0.985]"
               asChild
             >
               <a
@@ -23,7 +23,7 @@ export function HeroSocials() {
                 aria-label={label}
               >
                 <Icon
-                  className="size-4 transition-colors duration-200 group-hover:text-primary sm:size-5"
+                  className="size-4 transition-colors duration-150 group-hover:text-primary sm:size-5"
                   aria-hidden="true"
                 />
               </a>

@@ -51,7 +51,7 @@ export async function Hero() {
       />
 
       <div className="relative z-10 flex flex-col items-start text-left">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
           {contributions ? <RingTooltip total={contributions.total}>{avatar}</RingTooltip> : avatar}
 
           <div className="flex flex-col items-start gap-2.5">
@@ -71,7 +71,7 @@ export async function Hero() {
         </div>
 
         <div
-          className={cn(REVEAL, 'mt-5 flex w-full flex-wrap items-center justify-between gap-3')}
+          className={cn(REVEAL, 'mt-6 flex w-full flex-wrap items-center justify-between gap-3')}
           style={stagger(1)}
         >
           <LocationChip
@@ -83,32 +83,35 @@ export async function Hero() {
           {activity?.lastPush ? <HeroStatus lastPush={activity.lastPush} /> : null}
         </div>
 
-        <div className={cn(REVEAL, 'mt-10')} style={stagger(2)}>
+        <div className={cn(REVEAL, 'mt-8')} style={stagger(2)}>
           <RichBio paragraphs={siteConfig.bioParagraphs} />
         </div>
-
-        {/* {activity ? (
-          <div className={cn(REVEAL, 'mt-8')} style={stagger(2.5)}>
-            <HeroStats activity={activity} />
-          </div>
-        ) : null} */}
 
         <div
           className={cn(
             REVEAL,
-            'mt-8 flex w-full flex-col items-start gap-4',
+            'mt-7 flex w-full flex-col items-start gap-4',
             'sm:flex-row sm:items-center'
           )}
           style={stagger(4)}
         >
-          <Button asChild className="group w-full sm:w-auto" variant="theme">
+          <Button
+            asChild
+            className={cn(
+              'group w-full sm:w-auto',
+              'motion-safe:transition-[transform,background-color,border-color] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+              'motion-safe:hover:-translate-y-px motion-safe:active:translate-y-px motion-safe:active:scale-[0.985]'
+            )}
+            variant="theme"
+          >
             <Link href="/resume">
               View Resume
               <IconArrowUpRight
                 aria-hidden="true"
                 className={cn(
-                  'ml-1.5 h-4 w-4 transition-all duration-200',
-                  'group-hover:rotate-45'
+                  'ml-1.5 h-4 w-4',
+                  'motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+                  'motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5'
                 )}
               />
             </Link>

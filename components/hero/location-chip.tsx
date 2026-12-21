@@ -12,20 +12,15 @@ export function LocationChip({ city, country, timeZone, initialTimestamp }: Loca
   return (
     <div
       className={cn(
-        'inline-flex h-8 items-center gap-2 rounded-full cursor-pointer',
-        'border border-border/50 bg-muted/50 px-3',
-        'text-sm text-foreground/90'
+        'inline-flex h-8 items-center gap-2 rounded-full',
+        'border border-border/60 bg-muted/40 px-3',
+        'text-sm tabular-nums text-foreground/90'
       )}
     >
-      <span aria-hidden="true" className="relative flex size-2 shrink-0">
-        <span
-          className={cn(
-            'absolute inline-flex size-full rounded-full',
-            'bg-contrib opacity-75 motion-safe:animate-ping'
-          )}
-        />
-        <span className="relative inline-flex size-2 rounded-full bg-contrib" />
-      </span>
+      <span
+        aria-hidden="true"
+        className="size-1.5 shrink-0 rounded-full bg-contrib ring-2 ring-contrib/20"
+      />
       <span>
         {city}, {country}
       </span>
