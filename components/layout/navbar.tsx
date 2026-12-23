@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
+import { SnowToggle } from '@/components/layout/snow-toggle'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
 import { cn } from '@/lib/utils'
 
@@ -106,6 +107,7 @@ export function Navbar() {
           {/* Separator */}
           <div className="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
 
+          <SnowToggle />
           <ThemeToggle />
 
           {/* Mobile menu trigger */}

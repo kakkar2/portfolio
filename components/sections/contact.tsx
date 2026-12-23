@@ -44,7 +44,7 @@ export function ContactSection() {
         <motion.div variants={resolved} className="space-y-3">
           <h2
             id="contact-heading"
-            className="flex items-center gap-2.5 text-xl sm:text-2xl font-semibold tracking-tight"
+            className="frost-heading flex items-center gap-2.5 text-xl sm:text-2xl font-semibold tracking-tight"
           >
             {/* <IconSend2 size={20} className="text-muted-foreground" aria-hidden="true" /> */}
             Get in touch

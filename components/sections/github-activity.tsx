@@ -38,7 +38,10 @@ export function GithubActivitySection() {
         viewport={{ once: true, margin: '-80px' }}
       >
         <motion.div variants={resolved} className="mb-5 flex items-center justify-between">
-          <h2 id="github-heading" className="text-xl sm:text-2xl font-semibold tracking-tight">
+          <h2
+            id="github-heading"
+            className="frost-heading text-xl sm:text-2xl font-semibold tracking-tight"
+          >
             GitHub Activity
           </h2>
           <Link

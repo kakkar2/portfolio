@@ -41,7 +41,10 @@ export function ExperienceSection({ limit }: ExperienceSectionProps) {
         viewport={{ once: true, margin: '-80px' }}
       >
         <div className="mb-5 flex items-center justify-between">
-          <h2 id="experience-heading" className="text-xl sm:text-2xl font-semibold tracking-tight">
+          <h2
+            id="experience-heading"
+            className="frost-heading text-xl sm:text-2xl font-semibold tracking-tight"
+          >
             Experience
           </h2>
           {limit && (

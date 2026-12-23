@@ -48,7 +48,10 @@ export function ProjectsSection({ featured = true }: ProjectsSectionProps) {
       >
         {/* Header row */}
         <motion.div variants={resolved} className="mb-5 flex items-center justify-between">
-          <h2 id="projects-heading" className="text-xl sm:text-2xl font-semibold tracking-tight">
+          <h2
+            id="projects-heading"
+            className="frost-heading text-xl sm:text-2xl font-semibold tracking-tight"
+          >
             Projects
           </h2>
           {featured && (

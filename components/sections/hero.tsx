@@ -51,10 +51,10 @@ export async function Hero() {
       />
 
       <div className="relative z-10 flex flex-col items-start text-left">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-7">
+        <div className="flex w-full flex-col items-center gap-5 text-center sm:w-auto sm:flex-row sm:items-center sm:gap-7 sm:text-left">
           {contributions ? <RingTooltip total={contributions.total}>{avatar}</RingTooltip> : avatar}
 
-          <div className="flex flex-col items-start gap-2.5">
+          <div className="flex flex-col items-center gap-2.5 sm:items-start">
             <h1
               className={cn(
                 'text-3xl font-semibold tracking-tight text-balance',
@@ -64,7 +64,7 @@ export async function Hero() {
               {siteConfig.name}
             </h1>
 
-            <div className="flex justify-start">
+            <div className="flex justify-center sm:justify-start">
               <RoleFlip />
             </div>
           </div>

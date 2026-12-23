@@ -72,7 +72,10 @@ export function StackSection() {
   return (
     <section aria-labelledby="stack-heading" className="py-6" id="stack">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl" id="stack-heading">
+        <h2
+          className="frost-heading text-xl font-semibold tracking-tight sm:text-2xl"
+          id="stack-heading"
+        >
           Stack
         </h2>
 
