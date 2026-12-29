@@ -13,6 +13,7 @@ import { ThemePresetProvider } from '@/components/providers/theme-preset-provide
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { schema, siteConfig } from '@/config/site'
+import { DEFAULT_THEME, THEME_PRESET_STORAGE_KEY } from '@/data/theme-presets'
 import { cn } from '@/lib/utils'
 
 import './globals.css'
@@ -80,9 +81,16 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const themePresetInitScript = `(function(){try{var k=${JSON.stringify(THEME_PRESET_STORAGE_KEY)};var d=${JSON.stringify(DEFAULT_THEME)};var s=localStorage.getItem(k)||d;var r=document.documentElement;if(s==='default'){r.removeAttribute('data-theme');}else{r.setAttribute('data-theme',s);}}catch(e){}})();`
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme={DEFAULT_THEME === 'default' ? undefined : DEFAULT_THEME}
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themePresetInitScript }} />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -103,12 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           'min-h-screen bg-background font-sans text-foreground antialiased'
         )}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <ThemePresetProvider>
             <TooltipProvider>
               <SnowEffect />

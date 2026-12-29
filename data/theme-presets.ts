@@ -32,4 +32,5 @@ export const THEME_PRESETS: ThemePreset[] = [
   },
 ]
 
-export const DEFAULT_THEME = 'darkmater'
+export const DEFAULT_THEME: string = 'darkmater'
+export const THEME_PRESET_STORAGE_KEY = 'portfolio-theme-preset'

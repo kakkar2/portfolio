@@ -2,9 +2,9 @@
 
 import { type ReactNode, createContext, useContext, useEffect, useState } from 'react'
 
-import { DEFAULT_THEME } from '@/data/theme-presets'
+import { DEFAULT_THEME, THEME_PRESET_STORAGE_KEY } from '@/data/theme-presets'
 
-const STORAGE_KEY = 'portfolio-theme-preset'
+const STORAGE_KEY = THEME_PRESET_STORAGE_KEY
 
 type ThemePresetContextType = {
   preset: string
