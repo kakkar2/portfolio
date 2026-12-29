@@ -779,142 +779,134 @@ export function SnowScene() {
               </span>
             )}
 
-            {/* Pixel-art shaded winter character */}
+            {/* Pixel-art Lalit character (matched to /lalit-avatar.webp) */}
             <svg
               width="38"
-              height="46"
-              viewBox="0 0 32 40"
+              height="48"
+              viewBox="0 0 32 42"
               fill="none"
               style={{ transform: `scaleX(${facing === 'left' ? -1 : 1})` }}
               aria-hidden="true"
             >
               <ellipse
                 cx="16"
-                cy="38"
+                cy="40"
                 rx="8"
                 ry="1.8"
                 fill={isDark ? 'rgba(15,23,42,0.28)' : 'rgba(100,116,139,0.22)'}
               />
 
-              {/* Pixel boots with stride */}
+              {/* Pixel shoes with stride */}
               <rect
                 x={isWalking && stepFrame === 1 ? '9' : '11'}
-                y="33"
+                y="35"
                 width="4"
                 height="4"
-                fill="#0f172a"
+                fill="#09090b"
               />
               <rect
                 x={isWalking && stepFrame === 1 ? '19' : '17'}
-                y="33"
+                y="35"
                 width="4"
                 height="4"
-                fill="#0f172a"
+                fill="#09090b"
               />
-              {/* Pants */}
-              <rect x="11" y="29" width="4" height="4" fill="#334155" />
-              <rect x="17" y="29" width="4" height="4" fill="#1e293b" />
+              {/* Dark trousers */}
+              <rect x="11" y="30" width="4" height="5" fill="#1e293b" />
+              <rect x="17" y="30" width="4" height="5" fill="#0f172a" />
 
-              {/* Layered pixel parka */}
-              <rect x="9" y="19" width="7" height="10" fill="#dc2626" />
-              <rect x="16" y="19" width="7" height="10" fill="#b91c1c" />
-              <rect x="9" y="28" width="14" height="2" fill="#f1f5f9" />
-              <rect x="15" y="20" width="2" height="8" fill="#fca5a5" />
+              {/* Navy blazer + light-blue collared shirt */}
+              <rect x="9" y="20" width="5" height="10" fill="#2c3e55" />
+              <rect x="18" y="20" width="5" height="10" fill="#243347" />
+              <rect x="14" y="20" width="4" height="10" fill="#93c5fd" />
+              <rect x="15" y="20" width="2" height="10" fill="#bfdbfe" />
 
-              {/* Pixel arms + mittens */}
+              {/* Arms + hands */}
               <rect
                 x="6"
                 y={mood === 'angry' || mood === 'celebrating' ? '15' : '21'}
                 width="3"
-                height="6"
-                fill="#dc2626"
+                height="7"
+                fill="#2c3e55"
               />
               <rect
                 x="6"
-                y={mood === 'angry' || mood === 'celebrating' ? '13' : '26'}
+                y={mood === 'angry' || mood === 'celebrating' ? '13' : '27'}
                 width="3"
-                height="3"
-                fill="#f59e0b"
+                height="2.5"
+                fill="#d99b66"
               />
               <rect
                 x="23"
                 y={mood === 'angry' || mood === 'celebrating' ? '15' : '21'}
                 width="3"
-                height="6"
-                fill="#991b1b"
+                height="7"
+                fill="#243347"
               />
               <rect
                 x="23"
-                y={mood === 'angry' || mood === 'celebrating' ? '13' : '26'}
+                y={mood === 'angry' || mood === 'celebrating' ? '13' : '27'}
                 width="3"
-                height="3"
-                fill="#d97706"
+                height="2.5"
+                fill="#d99b66"
               />
 
-              {/* Cozy scarf + fluttering pixel tail */}
-              <rect x="9" y="17" width="14" height="3" fill="#f59e0b" />
-              <rect
-                x={isWalking && stepFrame === 1 ? '6' : '7'}
-                y="19"
-                width="3"
-                height="4"
-                fill="#d97706"
-              />
+              {/* Neck */}
+              <rect x="14" y="18" width="4" height="2" fill="#c48550" />
 
-              {/* Pixel head + hair */}
-              <rect x="10" y="7" width="12" height="10" fill="#fde68a" />
-              <rect x="20" y="7" width="2" height="10" fill="#fcd34d" />
-              <rect x="9" y="7" width="2" height="4" fill="#292524" />
-              <rect x="21" y="7" width="2" height="4" fill="#1c1917" />
+              {/* Face (warm medium skin tone) */}
+              <rect x="10" y="7" width="12" height="11" fill="#d99b66" />
+              <rect x="20" y="7" width="2" height="11" fill="#c48550" />
 
-              {/* Knit beanie + white cuff + pom-pom */}
-              <rect x="9" y="3" width="14" height="4" fill="#2563eb" />
-              <rect x="16" y="3" width="7" height="4" fill="#1d4ed8" />
-              <rect x="9" y="6" width="14" height="2" fill="#f8fafc" />
-              <rect x="14" y="1" width="4" height="2" fill="#ffffff" />
+              {/* Tousled dark-brown hair + textured fringe */}
+              <rect x="10" y="3" width="12" height="4" fill="#29201b" />
+              <rect x="9" y="5" width="2" height="5" fill="#29201b" />
+              <rect x="21" y="5" width="2" height="5" fill="#1c1613" />
+              <rect x="12" y="2" width="6" height="2" fill="#3a2d26" />
+              <rect x="11" y="6" width="3" height="2" fill="#29201b" />
+              <rect x="16" y="6" width="3" height="1.5" fill="#29201b" />
 
-              {/* Over-ear headphones */}
-              <rect x="8" y="8" width="2" height="5" fill="#e2e8f0" />
-              <rect x="22" y="8" width="2" height="5" fill="#cbd5e1" />
+              {/* Rosy cheeks when angry */}
+              {mood === 'angry' && (
+                <>
+                  <rect x="10.5" y="13" width="2" height="1.2" fill="#ef4444" />
+                  <rect x="19.5" y="13" width="2" height="1.2" fill="#ef4444" />
+                </>
+              )}
 
-              {/* Rosy cheeks */}
-              <rect
-                x="11"
-                y="13"
-                width="2"
-                height="1.5"
-                fill={mood === 'angry' ? '#ef4444' : '#fb7185'}
-              />
-              <rect
-                x="19"
-                y="13"
-                width="2"
-                height="1.5"
-                fill={mood === 'angry' ? '#ef4444' : '#fb7185'}
-              />
-
-              {/* Expressive pixel eyes & mouth */}
+              {/* Prominent dark eyebrows & expressive eyes */}
               {mood === 'angry' ? (
                 <>
-                  <rect x="12" y="10" width="2" height="1" fill="#0f172a" />
-                  <rect x="18" y="10" width="2" height="1" fill="#0f172a" />
-                  <rect x="13" y="11" width="1.5" height="2" fill="#0f172a" />
-                  <rect x="17.5" y="11" width="1.5" height="2" fill="#0f172a" />
-                  <rect x="14.5" y="15" width="3" height="1" fill="#0f172a" />
+                  <rect x="11.5" y="9" width="3" height="1" fill="#1c1613" />
+                  <rect x="17.5" y="9" width="3" height="1" fill="#1c1613" />
+                  <rect x="12" y="10.5" width="2" height="2" fill="#1c1613" />
+                  <rect x="18" y="10.5" width="2" height="2" fill="#1c1613" />
                 </>
               ) : (
                 <>
-                  <rect x="12.5" y="11" width="1.8" height="2.2" fill="#0f172a" />
-                  <rect x="17.7" y="11" width="1.8" height="2.2" fill="#0f172a" />
-                  <rect
-                    x={mood === 'reacting' || mood === 'peeking' ? '15' : '14.5'}
-                    y="14.5"
-                    width={mood === 'reacting' || mood === 'peeking' ? '2' : '3'}
-                    height="1.2"
-                    fill="#0f172a"
-                  />
+                  <rect x="11.5" y="9" width="3" height="1" fill="#1c1613" />
+                  <rect x="17.5" y="9" width="3" height="1" fill="#1c1613" />
+                  <rect x="12" y="10.5" width="2" height="2" fill="#1c1613" />
+                  <rect x="18" y="10.5" width="2" height="2" fill="#1c1613" />
                 </>
               )}
+
+              {/* Round silver wire-frame glasses */}
+              <rect x="11" y="10" width="4" height="3.5" stroke="#cbd5e1" strokeWidth="0.7" />
+              <rect x="17" y="10" width="4" height="3.5" stroke="#cbd5e1" strokeWidth="0.7" />
+              <rect x="15" y="11" width="2" height="0.8" fill="#cbd5e1" />
+
+              {/* Neat full beard + mustache + mouth */}
+              <rect x="10" y="14" width="12" height="4" fill="#29201b" />
+              <rect x="11" y="17.5" width="10" height="1.5" fill="#1c1613" />
+              <rect x="13" y="14" width="6" height="1.2" fill="#1c1613" />
+              <rect
+                x={mood === 'reacting' || mood === 'peeking' ? '15' : '14'}
+                y="15.5"
+                width={mood === 'reacting' || mood === 'peeking' ? '2' : '4'}
+                height="1"
+                fill="#d99b66"
+              />
             </svg>
           </button>
         )}
