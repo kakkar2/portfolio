@@ -4,8 +4,6 @@ import type { Metadata, Viewport } from 'next'
 import { Caveat, Inter, Space_Grotesk } from 'next/font/google'
 
 import { GlobalSearch } from '@/components/common/global-search'
-import { SnowEffect } from '@/components/common/snow-effect'
-import { SnowScene } from '@/components/common/snow-scene'
 import { Footer } from '@/components/layout/footer'
 import { Navbar } from '@/components/layout/navbar'
 import { ScrollToTop } from '@/components/layout/scroll-to-top'
@@ -114,12 +112,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <ThemePresetProvider>
             <TooltipProvider>
-              <SnowEffect />
               <GlobalSearch />
               <Navbar />
               {children}
               <Footer />
-              <SnowScene />
               <Analytics />
               <SpeedInsights />
               <ScrollToTop />
